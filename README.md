@@ -2,7 +2,7 @@
 
 > TypeScript/JavaScript examples for using OpenAI Node.js SDK with Crazyrouter. Save 45%.
 
-[Crazyrouter](https://crazyrouter.com?ref=github) — One API key, 300+ models, 45% cheaper.
+[Crazyrouter](https://crazyrouter.com?utm_source=github&utm_medium=github&utm_campaign=dev_community?ref=github) — One API key, 300+ models, 45% cheaper.
 
 ## 💰 Price Comparison
 
@@ -25,7 +25,7 @@ import OpenAI from "openai";
 
 const client = new OpenAI({
   apiKey: "sk-your-crazyrouter-key",
-  baseURL: "https://crazyrouter.com/v1",
+  baseURL: "https://crazyrouter.com?utm_source=github&utm_medium=github&utm_campaign=dev_community/v1",
 });
 
 const response = await client.chat.completions.create({
@@ -77,7 +77,7 @@ import OpenAI from "openai";
 const app = express();
 const client = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
-  baseURL: "https://crazyrouter.com/v1",
+  baseURL: "https://crazyrouter.com?utm_source=github&utm_medium=github&utm_campaign=dev_community/v1",
 });
 
 app.post("/api/chat", express.json(), async (req, res) => {
@@ -105,7 +105,7 @@ const gemini = await client.chat.completions.create({ model: "gemini-2.5-pro", m
 ```bash
 # .env
 OPENAI_API_KEY=sk-your-crazyrouter-key
-OPENAI_BASE_URL=https://crazyrouter.com/v1
+OPENAI_BASE_URL=https://crazyrouter.com?utm_source=github&utm_medium=github&utm_campaign=dev_community/v1
 ```
 
 ```typescript
@@ -125,7 +125,7 @@ A: Yes, full streaming support.
 A: Yes! Use model IDs like `claude-sonnet-4-20250514`.
 
 ## 🔗 Links
-- 🌐 [Crazyrouter](https://crazyrouter.com?ref=github)
+- 🌐 [Crazyrouter](https://crazyrouter.com?utm_source=github&utm_medium=github&utm_campaign=dev_community?ref=github)
 - 📦 [OpenAI Node.js SDK](https://github.com/openai/openai-node)
 - 💬 [Telegram](https://t.me/crzrouter)
 
