@@ -1,16 +1,12 @@
 # 📦 Node.js OpenAI SDK + Crazyrouter
 
-> TypeScript/JavaScript examples for using OpenAI Node.js SDK with Crazyrouter. Save 45%.
+> TypeScript/JavaScript examples for using OpenAI Node.js SDK with Crazyrouter. 
 
-[Crazyrouter](https://crazyrouter.com?utm_source=github&utm_medium=github&utm_campaign=dev_community?ref=github) — One API key, 300+ models, 45% cheaper.
+[Crazyrouter](https://crazyrouter.com?utm_source=github&utm_medium=github&utm_campaign=dev_community) — One API key, model-specific API access.
 
-## 💰 Price Comparison
+## Current prices
 
-| Model | Official (In/Out per 1M tokens) | Crazyrouter | Savings |
-|-------|--------------------------------|-------------|---------|
-| GPT-4o | $2.50 / $10 | $1.38 / $5.50 | **45%** |
-| Claude Sonnet 4 | $3 / $15 | $1.65 / $8.25 | **45%** |
-| Claude Opus 4 | $15 / $75 | $8.25 / $41.25 | **45%** |
+[Current model prices](https://crazyrouter.com/en/pricing). Rates depend on the model, account group and billing unit; there is no universal discount. Check input, output, cache and task charges before use.
 
 ## ⚡ Quick Start
 
@@ -25,7 +21,7 @@ import OpenAI from "openai";
 
 const client = new OpenAI({
   apiKey: "sk-your-crazyrouter-key",
-  baseURL: "https://crazyrouter.com?utm_source=github&utm_medium=github&utm_campaign=dev_community/v1",
+  baseURL: "https://crazyrouter.com/v1",
 });
 
 const response = await client.chat.completions.create({
@@ -39,7 +35,7 @@ console.log(response.choices[0].message.content);
 ### Streaming
 ```typescript
 const stream = await client.chat.completions.create({
-  model: "claude-sonnet-4-20250514",
+  model: "claude-sonnet-4-6",
   messages: [{ role: "user", content: "Write a haiku about APIs" }],
   stream: true,
 });
@@ -77,7 +73,7 @@ import OpenAI from "openai";
 const app = express();
 const client = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
-  baseURL: "https://crazyrouter.com?utm_source=github&utm_medium=github&utm_campaign=dev_community/v1",
+  baseURL: "https://crazyrouter.com/v1",
 });
 
 app.post("/api/chat", express.json(), async (req, res) => {
@@ -96,7 +92,7 @@ app.listen(3000);
 ```typescript
 // Same client, different models
 const gpt = await client.chat.completions.create({ model: "gpt-4o", messages });
-const claude = await client.chat.completions.create({ model: "claude-sonnet-4-20250514", messages });
+const claude = await client.chat.completions.create({ model: "claude-sonnet-4-6", messages });
 const gemini = await client.chat.completions.create({ model: "gemini-2.5-pro", messages });
 ```
 
@@ -105,7 +101,7 @@ const gemini = await client.chat.completions.create({ model: "gemini-2.5-pro", m
 ```bash
 # .env
 OPENAI_API_KEY=sk-your-crazyrouter-key
-OPENAI_BASE_URL=https://crazyrouter.com?utm_source=github&utm_medium=github&utm_campaign=dev_community/v1
+OPENAI_BASE_URL=https://crazyrouter.com/v1
 ```
 
 ```typescript
@@ -122,10 +118,10 @@ A: Yes, just set `baseURL` to Crazyrouter.
 A: Yes, full streaming support.
 
 **Q: Can I use Claude/Gemini models?**
-A: Yes! Use model IDs like `claude-sonnet-4-20250514`.
+A: Yes! Use model IDs like `claude-sonnet-4-6`.
 
 ## 🔗 Links
-- 🌐 [Crazyrouter](https://crazyrouter.com?utm_source=github&utm_medium=github&utm_campaign=dev_community?ref=github)
+- 🌐 [Crazyrouter](https://crazyrouter.com?utm_source=github&utm_medium=github&utm_campaign=dev_community)
 - 📦 [OpenAI Node.js SDK](https://github.com/openai/openai-node)
 - 💬 [Telegram](https://t.me/crzrouter)
 
